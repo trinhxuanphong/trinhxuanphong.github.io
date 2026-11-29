@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Trịnh Xuân Phong — Công trình và cộng tác</title>
+<style>
+:root {
+  --bg: #f6f5f0;
+  --fg: #1b211e;
+  --muted: #5f6b64;
+  --line: #d6d4ca;
+  --card: #ffffff;
+  --accent: #1d5c4d;
+  --other: #8a9a92;
+  --hl: #fff1bf;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1412; --fg: #e5ebe7; --muted: #94a39a; --line: #29332e;
+    --card: #16201b; --accent: #7fd0b5; --other: #5d6e66; --hl: #3a3416;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1412; --fg: #e5ebe7; --muted: #94a39a; --line: #29332e;
+  --card: #16201b; --accent: #7fd0b5; --other: #5d6e66; --hl: #3a3416;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding-block: 44px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+h1 { font-size: clamp(30px, 6vw, 42px); line-height: 1.15; margin: 0 0 12px; text-wrap: balance; }
+.lead { color: var(--muted); font-size: 17px; max-width: 62ch; margin: 0 0 24px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0 0 28px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+.stat .num { font-size: 28px; font-weight: 650; color: var(--accent); font-variant-numeric: tabular-nums; }
+.stat .lbl { font-size: 13px; color: var(--muted); }
+h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 36px 0 12px; }
+.net-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px; position: relative; }
+#net { width: 100%; height: auto; display: block; touch-action: manipulation; }
+.net-tip { font-size: 13px; color: var(--muted); margin: 8px 4px 0; min-height: 1.4em; }
+.net-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 10px; }
+.net-controls .sel { font-size: 14px; color: var(--fg); }
+button.ctl {
+  font: inherit; font-size: 13px; color: var(--fg); background: var(--card);
+  border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer;
+}
+button.ctl:hover, button.ctl:focus-visible { border-color: var(--accent); outline: none; }
+.node circle { cursor: pointer; transition: opacity .15s; }
+.node text { font-size: 11px; fill: var(--fg); pointer-events: none; paint-order: stroke; stroke: var(--card); stroke-width: 3px; }
+.edge { stroke: var(--line); transition: stroke .15s, opacity .15s; }
+.dim { opacity: .18; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; }
+.toolbar input { flex: 1 1 260px; min-width: 0; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); }
+.toolbar input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.count { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+.list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.item { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; min-width: 0; }
+.meta { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 6px; }
+.year { color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+.item h3 { font-size: 17px; line-height: 1.4; margin: 0 0 4px; font-weight: 600; overflow-wrap: anywhere; }
+.en { font-size: 14px; color: var(--muted); font-style: italic; margin: 0 0 8px; overflow-wrap: anywhere; }
+.authors { font-size: 14px; margin: 0 0 8px; overflow-wrap: anywhere; }
+.authors .me { font-weight: 650; color: var(--accent); }
+.journal { font-size: 14px; margin: 0; overflow-wrap: anywhere; }
+.links { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+.links a { font-size: 13px; color: var(--accent); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; overflow-wrap: anywhere; }
+.links a:hover, .links a:focus-visible { border-color: var(--accent); }
+mark { background: var(--hl); color: inherit; border-radius: 3px; padding: 0 2px; }
+.empty { color: var(--muted); padding: 24px 0; text-align: center; }
+footer { margin-top: 40px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="eyebrow">Công trình khoa học</p>
+  <h1>Trịnh Xuân Phong</h1>
+  <p class="lead">Nghiên cứu về động cơ đốt trong, nhiên liệu thay thế và kiểm soát phát thải. Mạng lưới bên dưới cho thấy các đồng tác giả và số bài viết chung. Chọn một nhà nghiên cứu để xem các công trình của họ.</p>
+
+  <div class="stats" id="stats"></div>
+
+  <h2>Mạng lưới đồng tác giả</h2>
+  <div class="net-controls">
+    <button class="ctl" id="clear" type="button">Bỏ chọn</button>
+    <span class="sel" id="sel" aria-live="polite"></span>
+  </div>
+  <div class="net-card">
+    <svg id="net" viewBox="0 0 1000 640" role="img" aria-label="Mạng lưới đồng tác giả"></svg>
+  </div>
+  <p class="net-tip" id="tip">Di chuột để xem tên. Bấm vào một nút để lọc công trình.</p>
+
+  <h2>Danh sách công trình</h2>
+  <div class="toolbar">
+    <input type="search" id="q" placeholder="Tìm theo tên bài, tạp chí, tác giả, DOI…" aria-label="Tìm kiếm">
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <ol class="list" id="list"></ol>
+
+  <footer>Dữ liệu từ bảng "Scientific research works update 11.2026". Tên tác giả được gộp theo dạng viết có dấu và không dấu.</footer>
+</main>
+
+<script>
+const NET = {"nodes": [{"id": "dinh hoang long", "name": "Hoàng Đình Long", "count": 15, "me": false, "x": -0.1246, "y": 0.2073}, {"id": "phong trinh xuan", "name": "Trịnh Xuân Phong", "count": 38, "me": true, "x": 0.0212, "y": 0.0046}, {"id": "nguyen tuong vi", "name": "Nguyễn Tường Vi", "count": 1, "me": false, "x": 0.2262, "y": 0.7879}, {"id": "kien nguyen trung", "name": "Nguyễn Trung Kiên", "count": 7, "me": false, "x": 0.1324, "y": 0.2188}, {"id": "binh nguyen thanh", "name": "Nguyễn Thanh Bình", "count": 6, "me": false, "x": 0.0016, "y": 0.1279}, {"id": "khac nguyen tung", "name": "Nguyễn Khắc Tùng", "count": 3, "me": false, "x": -0.3203, "y": -0.0646}, {"id": "duc khanh nguyen", "name": "Nguyễn Đức Khánh", "count": 15, "me": false, "x": -0.0912, "y": 0.0018}, {"id": "anh hoang", "name": "Hoàng Anh", "count": 1, "me": false, "x": -0.4417, "y": -0.3908}, {"id": "bui chinh van", "name": "Bùi Văn Chinh", "count": 3, "me": false, "x": -0.1674, "y": -0.2125}, {"id": "cuong dang huy", "name": "Đặng Huy Cường", "count": 3, "me": false, "x": -0.3118, "y": 0.1023}, {"id": "anh ngoc pham", "name": "Phạm Ngọc Anh", "count": 4, "me": false, "x": -0.0871, "y": 0.3239}, {"id": "nguyen phi truong", "name": "Nguyễn Phi Trường", "count": 5, "me": false, "x": -0.121, "y": 0.4565}, {"id": "dang quoc tran", "name": "Trần Quốc Đảng", "count": 1, "me": false, "x": 0.41, "y": 0.4759}, {"id": "anh tran tuan", "name": "Trần Tuấn Anh", "count": 1, "me": false, "x": 0.3062, "y": 0.5915}, {"id": "phan thanh van", "name": "Phan Văn Thành", "count": 1, "me": false, "x": -0.3436, "y": 0.4485}, {"id": "nguyen thanh trung", "name": "Nguyễn Thành Trung", "count": 3, "me": false, "x": -0.3388, "y": 0.2892}, {"id": "kim ky nguyen", "name": "Nguyễn Kim Kỳ", "count": 1, "me": false, "x": -0.6336, "y": 0.3814}, {"id": "nguyen the truc", "name": "Nguyen The Truc", "count": 1, "me": false, "x": -0.5933, "y": 0.1448}, {"id": "anh duc tran", "name": "Tran Anh Duc", "count": 1, "me": false, "x": -0.6307, "y": 0.0153}, {"id": "cam nguyen van", "name": "Nguyen Cam Van", "count": 1, "me": false, "x": -0.5585, "y": -0.1072}, {"id": "manh nguyen phu", "name": "Nguyễn Mạnh Phú", "count": 4, "me": false, "x": 0.4044, "y": -0.0986}, {"id": "khong quang vu", "name": "Khổng Vũ Quảng", "count": 4, "me": false, "x": 0.4772, "y": -0.0092}, {"id": "hung nguyen phu", "name": "Nguyễn Phú Hùng", "count": 4, "me": false, "x": 0.4213, "y": 0.0877}, {"id": "dau vu xuan", "name": "Vũ Xuân Dậu", "count": 1, "me": false, "x": -0.858, "y": -0.4019}, {"id": "bui huy quoc", "name": "Bùi Quốc Huy", "count": 1, "me": false, "x": -0.7766, "y": -0.5668}, {"id": "giang pham van", "name": "Phạm Văn Giang", "count": 1, "me": false, "x": -0.6378, "y": -0.687}, {"id": "pham trong van", "name": "Phạm Văn Trọng", "count": 1, "me": false, "x": 0.8156, "y": 0.0538}, {"id": "dien minh vu", "name": "Vu Minh Dien", "count": 1, "me": false, "x": -0.2049, "y": 0.8234}, {"id": "chien huy nguyen", "name": "Nguyen Huy Chien", "count": 1, "me": false, "x": -0.4298, "y": 0.7709}, {"id": "binh dang van", "name": "Dang Van Binh", "count": 1, "me": false, "x": -0.3285, "y": 0.895}, {"id": "duong minh phuc", "name": "Duong Minh Phuc", "count": 1, "me": false, "x": -0.0897, "y": 0.9161}, {"id": "do thuc trung", "name": "Trung Thuc Do", "count": 2, "me": false, "x": -0.1869, "y": -0.4188}, {"id": "tang yong", "name": "Yong Tang", "count": 2, "me": false, "x": -0.027, "y": -0.4247}, {"id": "nghia nguyen tuan", "name": "Nguyen Tuan Nghia", "count": 1, "me": false, "x": 0.0607, "y": 0.6164}, {"id": "le nguyen quoc thai", "name": "Lê Nguyễn Quốc Thái", "count": 1, "me": false, "x": 0.7628, "y": -0.5521}, {"id": "chan ho huu", "name": "Hồ Hữu Chấn", "count": 3, "me": false, "x": 0.4788, "y": -0.384}, {"id": "do linh thuy", "name": "Đỗ Thùy Linh", "count": 1, "me": false, "x": 0.0893, "y": -0.8384}, {"id": "dung nguyen phuong thi", "name": "Nguyễn Thị Phương Dung", "count": 1, "me": false, "x": 0.0442, "y": -1.0}, {"id": "nguyen thi thu trang", "name": "Nguyễn Thị Thu Trang", "count": 1, "me": false, "x": -0.1196, "y": -0.9085}, {"id": "ngo nhung thi", "name": "Ngô Thị Nhung", "count": 1, "me": false, "x": 0.2484, "y": -0.9127}, {"id": "minh nguyen thien", "name": "Nguyễn Minh Thiện", "count": 1, "me": false, "x": 0.5761, "y": -0.7058}, {"id": "ha manh ngo", "name": "Ngo Manh Ha", "count": 1, "me": false, "x": 0.6664, "y": 0.5274}, {"id": "giang nghiem xuan", "name": "Nghiêm Xuân Giang", "count": 1, "me": false, "x": 0.1463, "y": -0.3472}, {"id": "cong doan nguyen", "name": "Nguyen Cong Doan", "count": 1, "me": false, "x": 0.6171, "y": 0.208}, {"id": "duy nguyen vinh", "name": "Vinh Nguyen Duy", "count": 1, "me": false, "x": 0.6354, "y": -0.1119}, {"id": "hau nguyen thanh", "name": "Nguyễn Thanh Hậu", "count": 1, "me": false, "x": 0.8807, "y": -0.3338}], "edges": [{"a": "dinh hoang long", "b": "phong trinh xuan", "w": 15}, {"a": "dinh hoang long", "b": "nguyen tuong vi", "w": 1}, {"a": "nguyen tuong vi", "b": "phong trinh xuan", "w": 1}, {"a": "kien nguyen trung", "b": "phong trinh xuan", "w": 7}, {"a": "binh nguyen thanh", "b": "phong trinh xuan", "w": 6}, {"a": "dinh hoang long", "b": "kien nguyen trung", "w": 2}, {"a": "binh nguyen thanh", "b": "dinh hoang long", "w": 2}, {"a": "binh nguyen thanh", "b": "kien nguyen trung", "w": 3}, {"a": "khac nguyen tung", "b": "phong trinh xuan", "w": 3}, {"a": "duc khanh nguyen", "b": "khac nguyen tung", "w": 3}, {"a": "anh hoang", "b": "khac nguyen tung", "w": 1}, {"a": "bui chinh van", "b": "khac nguyen tung", "w": 1}, {"a": "duc khanh nguyen", "b": "phong trinh xuan", "w": 15}, {"a": "anh hoang", "b": "phong trinh xuan", "w": 1}, {"a": "bui chinh van", "b": "phong trinh xuan", "w": 3}, {"a": "anh hoang", "b": "duc khanh nguyen", "w": 1}, {"a": "bui chinh van", "b": "duc khanh nguyen", "w": 3}, {"a": "anh hoang", "b": "bui chinh van", "w": 1}, {"a": "khac nguyen tung", "b": "kien nguyen trung", "w": 1}, {"a": "cuong dang huy", "b": "khac nguyen tung", "w": 1}, {"a": "duc khanh nguyen", "b": "kien nguyen trung", "w": 3}, {"a": "cuong dang huy", "b": "duc khanh nguyen", "w": 2}, {"a": "cuong dang huy", "b": "phong trinh xuan", "w": 3}, {"a": "cuong dang huy", "b": "kien nguyen trung", "w": 1}, {"a": "bui chinh van", "b": "cuong dang huy", "w": 1}, {"a": "dinh hoang long", "b": "duc khanh nguyen", "w": 5}, {"a": "anh ngoc pham", "b": "phong trinh xuan", "w": 4}, {"a": "anh ngoc pham", "b": "dinh hoang long", "w": 4}, {"a": "binh nguyen thanh", "b": "duc khanh nguyen", "w": 4}, {"a": "nguyen phi truong", "b": "phong trinh xuan", "w": 5}, {"a": "dinh hoang long", "b": "nguyen phi truong", "w": 2}, {"a": "anh ngoc pham", "b": "nguyen phi truong", "w": 1}, {"a": "dang quoc tran", "b": "phong trinh xuan", "w": 1}, {"a": "anh tran tuan", "b": "phong trinh xuan", "w": 1}, {"a": "dang quoc tran", "b": "dinh hoang long", "w": 1}, {"a": "anh tran tuan", "b": "dinh hoang long", "w": 1}, {"a": "anh tran tuan", "b": "dang quoc tran", "w": 1}, {"a": "dang quoc tran", "b": "kien nguyen trung", "w": 1}, {"a": "anh tran tuan", "b": "kien nguyen trung", "w": 1}, {"a": "phan thanh van", "b": "phong trinh xuan", "w": 1}, {"a": "dinh hoang long", "b": "phan thanh van", "w": 1}, {"a": "anh ngoc pham", "b": "duc khanh nguyen", "w": 1}, {"a": "anh ngoc pham", "b": "phan thanh van", "w": 1}, {"a": "anh ngoc pham", "b": "binh nguyen thanh", "w": 1}, {"a": "duc khanh nguyen", "b": "phan thanh van", "w": 1}, {"a": "binh nguyen thanh", "b": "phan thanh van", "w": 1}, {"a": "nguyen thanh trung", "b": "phong trinh xuan", "w": 3}, {"a": "kim ky nguyen", "b": "phong trinh xuan", "w": 1}, {"a": "dinh hoang long", "b": "nguyen thanh trung", "w": 3}, {"a": "dinh hoang long", "b": "kim ky nguyen", "w": 1}, {"a": "cuong dang huy", "b": "dinh hoang long", "w": 1}, {"a": "kim ky nguyen", "b": "nguyen thanh trung", "w": 1}, {"a": "cuong dang huy", "b": "nguyen thanh trung", "w": 1}, {"a": "cuong dang huy", "b": "kim ky nguyen", "w": 1}, {"a": "anh duc tran", "b": "nguyen the truc", "w": 1}, {"a": "cam nguyen van", "b": "nguyen the truc", "w": 1}, {"a": "khac nguyen tung", "b": "nguyen the truc", "w": 1}, {"a": "dinh hoang long", "b": "nguyen the truc", "w": 1}, {"a": "nguyen the truc", "b": "phong trinh xuan", "w": 1}, {"a": "duc khanh nguyen", "b": "nguyen the truc", "w": 1}, {"a": "anh duc tran", "b": "cam nguyen van", "w": 1}, {"a": "anh duc tran", "b": "khac nguyen tung", "w": 1}, {"a": "anh duc tran", "b": "dinh hoang long", "w": 1}, {"a": "anh duc tran", "b": "phong trinh xuan", "w": 1}, {"a": "anh duc tran", "b": "duc khanh nguyen", "w": 1}, {"a": "cam nguyen van", "b": "khac nguyen tung", "w": 1}, {"a": "cam nguyen van", "b": "dinh hoang long", "w": 1}, {"a": "cam nguyen van", "b": "phong trinh xuan", "w": 1}, {"a": "cam nguyen van", "b": "duc khanh nguyen", "w": 1}, {"a": "dinh hoang long", "b": "khac nguyen tung", "w": 1}, {"a": "anh ngoc pham", "b": "nguyen thanh trung", "w": 1}, {"a": "nguyen phi truong", "b": "nguyen thanh trung", "w": 1}, {"a": "khong quang vu", "b": "manh nguyen phu", "w": 4}, {"a": "hung nguyen phu", "b": "manh nguyen phu", "w": 4}, {"a": "manh nguyen phu", "b": "phong trinh xuan", "w": 4}, {"a": "hung nguyen phu", "b": "khong quang vu", "w": 4}, {"a": "khong quang vu", "b": "phong trinh xuan", "w": 4}, {"a": "hung nguyen phu", "b": "phong trinh xuan", "w": 4}, {"a": "bui huy quoc", "b": "dau vu xuan", "w": 1}, {"a": "dau vu xuan", "b": "giang pham van", "w": 1}, {"a": "dau vu xuan", "b": "phong trinh xuan", "w": 1}, {"a": "bui huy quoc", "b": "giang pham van", "w": 1}, {"a": "bui huy quoc", "b": "phong trinh xuan", "w": 1}, {"a": "giang pham van", "b": "phong trinh xuan", "w": 1}, {"a": "manh nguyen phu", "b": "pham trong van", "w": 1}, {"a": "pham trong van", "b": "phong trinh xuan", "w": 1}, {"a": "khong quang vu", "b": "pham trong van", "w": 1}, {"a": "hung nguyen phu", "b": "pham trong van", "w": 1}, {"a": "dien minh vu", "b": "nguyen phi truong", "w": 1}, {"a": "chien huy nguyen", "b": "dien minh vu", "w": 1}, {"a": "binh dang van", "b": "dien minh vu", "w": 1}, {"a": "dien minh vu", "b": "duong minh phuc", "w": 1}, {"a": "dien minh vu", "b": "phong trinh xuan", "w": 1}, {"a": "chien huy nguyen", "b": "nguyen phi truong", "w": 1}, {"a": "binh dang van", "b": "nguyen phi truong", "w": 1}, {"a": "duong minh phuc", "b": "nguyen phi truong", "w": 1}, {"a": "binh dang van", "b": "chien huy nguyen", "w": 1}, {"a": "chien huy nguyen", "b": "duong minh phuc", "w": 1}, {"a": "chien huy nguyen", "b": "phong trinh xuan", "w": 1}, {"a": "binh dang van", "b": "duong minh phuc", "w": 1}, {"a": "binh dang van", "b": "phong trinh xuan", "w": 1}, {"a": "duong minh phuc", "b": "phong trinh xuan", "w": 1}, {"a": "do thuc trung", "b": "tang yong", "w": 2}, {"a": "do thuc trung", "b": "phong trinh xuan", "w": 2}, {"a": "do thuc trung", "b": "duc khanh nguyen", "w": 2}, {"a": "phong trinh xuan", "b": "tang yong", "w": 2}, {"a": "duc khanh nguyen", "b": "tang yong", "w": 2}, {"a": "duc khanh nguyen", "b": "nguyen phi truong", "w": 1}, {"a": "nghia nguyen tuan", "b": "nguyen phi truong", "w": 1}, {"a": "duc khanh nguyen", "b": "nghia nguyen tuan", "w": 1}, {"a": "nghia nguyen tuan", "b": "phong trinh xuan", "w": 1}, {"a": "le nguyen quoc thai", "b": "phong trinh xuan", "w": 1}, {"a": "chan ho huu", "b": "le nguyen quoc thai", "w": 1}, {"a": "chan ho huu", "b": "phong trinh xuan", "w": 3}, {"a": "do linh thuy", "b": "dung nguyen phuong thi", "w": 1}, {"a": "do linh thuy", "b": "nguyen thi thu trang", "w": 1}, {"a": "do linh thuy", "b": "ngo nhung thi", "w": 1}, {"a": "do linh thuy", "b": "phong trinh xuan", "w": 1}, {"a": "dung nguyen phuong thi", "b": "nguyen thi thu trang", "w": 1}, {"a": "dung nguyen phuong thi", "b": "ngo nhung thi", "w": 1}, {"a": "dung nguyen phuong thi", "b": "phong trinh xuan", "w": 1}, {"a": "ngo nhung thi", "b": "nguyen thi thu trang", "w": 1}, {"a": "nguyen thi thu trang", "b": "phong trinh xuan", "w": 1}, {"a": "ngo nhung thi", "b": "phong trinh xuan", "w": 1}, {"a": "minh nguyen thien", "b": "phong trinh xuan", "w": 1}, {"a": "chan ho huu", "b": "minh nguyen thien", "w": 1}, {"a": "ha manh ngo", "b": "phong trinh xuan", "w": 1}, {"a": "ha manh ngo", "b": "kien nguyen trung", "w": 1}, {"a": "duc khanh nguyen", "b": "giang nghiem xuan", "w": 1}, {"a": "giang nghiem xuan", "b": "phong trinh xuan", "w": 1}, {"a": "binh nguyen thanh", "b": "giang nghiem xuan", "w": 1}, {"a": "bui chinh van", "b": "giang nghiem xuan", "w": 1}, {"a": "binh nguyen thanh", "b": "bui chinh van", "w": 1}, {"a": "cong doan nguyen", "b": "phong trinh xuan", "w": 1}, {"a": "duy nguyen vinh", "b": "phong trinh xuan", "w": 1}, {"a": "cong doan nguyen", "b": "duc khanh nguyen", "w": 1}, {"a": "duc khanh nguyen", "b": "duy nguyen vinh", "w": 1}, {"a": "cong doan nguyen", "b": "duy nguyen vinh", "w": 1}, {"a": "binh nguyen thanh", "b": "nguyen phi truong", "w": 1}, {"a": "chan ho huu", "b": "hau nguyen thanh", "w": 1}, {"a": "hau nguyen thanh", "b": "phong trinh xuan", "w": 1}], "works": [{"n": 1, "year": 2017, "titleVi": "Nghiên cứu tạo khí giàu hydro cung cấp cho động cơ diesel bằng phương pháp biến đổi nhiệt hóa nhiên liệu diesel với khí thải", "titleEn": "Study on creation of H2-rich gas for diesel engine by exhaust gas diesel fuel reforming", "journal": "Vietnam Journal of Mechanical Engineering", "vol": "Số 1+2 năm 2017", "pages": "Trang 107-112", "doi": "", "authors": ["Hoàng Đình Long", "Trịnh Xuân Phong", "Nguyễn Tường Vi"], "keys": ["dinh hoang long", "phong trinh xuan", "nguyen tuong vi"], "note": "", "lang": "vi"}, {"n": 2, "year": 2018, "titleVi": "Nghiên cứu quá trình xúc tác biến đổi nhiệt hóa nhiên liệu với hơi nước tạo khí giàu hydro trên động cơ diesel", "titleEn": "Study on catalytic steam reforming of diesel fuel for hydrogen-rich gas production on diesel engine.", "journal": "Vietnam Journal of Mechanical Engineering", "vol": "Số 4 năm 2018", "pages": "Trang 89-95", "doi": "", "authors": ["Trịnh Xuân Phong", "Hoàng Đình Long", "Nguyễn Trung Kiên", "Nguyễn Thanh Bình"], "keys": ["phong trinh xuan", "dinh hoang long", "kien nguyen trung", "binh nguyen thanh"], "note": "", "lang": "vi"}, {"n": 3, "year": 2018, "titleVi": "Ảnh hưởng của việc bổ sung hydro và luân hồi khí thải đến đặc tính làm việc và phát thải của động cơ Diesel", "titleEn": "Effect of hydrogen addition and exhaust gas recirculation on performance and emissions of a diesel engine.", "journal": "Vietnam Journal of Mechanical Engineering", "vol": "Số đặc biệt tháng 10 năm 2018", "pages": "", "doi": "", "authors": ["Trịnh Xuân Phong", "Hoàng Đình Long"], "keys": ["phong trinh xuan", "dinh hoang long"], "note": "", "lang": "vi"}, {"n": 4, "year": 2019, "titleVi": "Nghiên cứu cải tạo máy phát điện cỡ vừa sử dụng nhiên liệu khí biogas từ chăn nuôi.", "titleEn": "", "journal": "Khoa học & Công nghệ,", "vol": "Số 51 tháng 4 năm 2019", "pages": "", "doi": "", "authors": ["Nguyễn Khắc Tùng", "Trịnh Xuân Phong", "Nguyễn Đức Khánh", "Hoàng Anh", "Bùi Văn Chinh"], "keys": ["khac nguyen tung", "phong trinh xuan", "duc khanh nguyen", "anh hoang", "bui chinh van"], "note": "Trường Đại học Công nghiệp Hà Nội", "lang": "vi"}, {"n": 5, "year": 2019, "titleVi": "Nghiên cứu sử dụng nhiên liệu khí sinh học trên cụm máy phát điện cỡ nhỏ dùng trong hộ gia đình", "titleEn": "", "journal": "Khoa học & Công nghệ,", "vol": "Số 53 tháng 8 năm 2019", "pages": "", "doi": "", "authors": ["Nguyễn Khắc Tùng", "Nguyễn Đức Khánh", "Trịnh Xuân Phong", "Nguyễn Trung Kiên", "Đặng Huy Cường"], "keys": ["khac nguyen tung", "duc khanh nguyen", "phong trinh xuan", "kien nguyen trung", "cuong dang huy"], "note": "Trường Đại học Công nghiệp Hà Nội", "lang": "vi"}, {"n": 6, "year": 2020, "titleVi": "Sử dụng nhiệt khí thải để cải thiện tính năng kỹ thuật và giảm thiểu phát thải độc hại của động cơ sử dụng nhiên liệu xăng sinh học.", "titleEn": "", "journal": "Khoa học & Công nghệ,", "vol": "Tập 56 số 1 tháng 2 năm 2020", "pages": "", "doi": "", "authors": ["Đặng Huy Cường", "Nguyễn Đức Khánh", "Trịnh Xuân Phong", "Bùi Văn Chinh"], "keys": ["cuong dang huy", "duc khanh nguyen", "phong trinh xuan", "bui chinh van"], "note": "", "lang": "vi"}, {"n": 7, "year": 2020, "titleVi": "Nghiên cứu thực nghiệm ảnh hưởng của luân hồi khí thải và bổ sung khí hydro tới đặc tính làm việc và phát thải của động cơ diesel.", "titleEn": "", "journal": "Vietnam Journal of Mechanical Engineering", "vol": "Số đặc biệt (10/2020)", "pages": "", "doi": "", "authors": ["Trịnh Xuân Phong", "Hoàng Đình Long"], "keys": ["phong trinh xuan", "dinh hoang long"], "note": "", "lang": "vi"}, {"n": 8, "year": 2021, "titleVi": "Ảnh hưởng của nhiên liệu hydro tới quá trình cháy và hình thành phát thải của động cơ diesel", "titleEn": "", "journal": "Tạp chí khoa học Thủy lợi, ,", "vol": "số 73 (03/2021)", "pages": "Trang 78-84", "doi": "", "authors": ["Trịnh Xuân Phong", "Hoàng Đình Long", "Nguyễn Đức Khánh"], "keys": ["phong trinh xuan", "dinh hoang long", "duc khanh nguyen"], "note": "Trường Đại học Thuỷ Lợi", "lang": "vi"}, {"n": 9, "year": 2021, "titleVi": "Nghiên cứu thiết kế chế tạo hệ thống điều khiển phối hợp luân hồi khí thải và bổ sung hydro trong động cơ diesel", "titleEn": "RESEARCH, DESIGN AND MANUFACTURE A CONTROL SYSTEM THAT COORDINATES EXHAUST GAS RECIRCULATION AND HYDROGEN ADDITION IN DIESEL ENGINES", "journal": "Tạp chí Khoa học công nghệ Hàng Hải", "vol": "Số đặc biệt (10/2021)", "pages": "Trang 143-150", "doi": "", "authors": ["Trịnh Xuân Phong", "Hoàng Đình Long", "Nguyễn Đức Khánh"], "keys": ["phong trinh xuan", "dinh hoang long", "duc khanh nguyen"], "note": "Trường Đại học Hàng Hải", "lang": "vi"}, {"n": 10, "year": 2021, "titleVi": "Ảnh hưởng của hydro tới hình thành muội than của động cơ diesel có luân hồi khí thải", "titleEn": "", "journal": "Tạp chí Khoa học công nghệ Hàng Hải", "vol": "Số đặc biệt (10/2021)", "pages": "Trang 132-138", "doi": "", "authors": ["Trịnh Xuân Phong", "Hoàng Đình Long", "Phạm Ngọc Anh"], "keys": ["phong trinh xuan", "dinh hoang long", "anh ngoc pham"], "note": "", "lang": "vi"}, {"n": 11, "year": 2021, "titleVi": "Ảnh hưởng của bổ sung khí HHO tới đặc tính làm việc và hình thành phát thải của động cơ diesel", "titleEn": "", "journal": "Tạp chí Khoa học công nghệ Hàng Hải", "vol": "Số đặc biệt (10/2021)", "pages": "Trang 151-155", "doi": "", "authors": ["Trịnh Xuân Phong", "Hoàng Đình Long", "Nguyễn Đức Khánh"], "keys": ["phong trinh xuan", "dinh hoang long", "duc khanh nguyen"], "note": "Trường Đại học Hàng Hải", "lang": "vi"}, {"n": 12, "year": 2021, "titleVi": "Mô hình hóa phát thải từ động cơ diesel thế hệ cũ khi trang bị hệ thống luân hồi khí thải", "titleEn": "A PREDICTION MODEL OF POLLUTANT FROM OLD GENERATION DIESEL ENGINE RETROFITTED EXHAUST GAS RECIRCULATION SYSTEM", "journal": "Tạp chí khoa học Thủy lợi, ,", "vol": "Số 76 (12/2021)", "pages": "Trang 3-10", "doi": "", "authors": ["Nguyễn Trung Kiên", "Nguyễn Thanh Bình", "Trịnh Xuân Phong", "Nguyễn Đức Khánh"], "keys": ["kien nguyen trung", "binh nguyen thanh", "phong trinh xuan", "duc khanh nguyen"], "note": "", "lang": "vi"}, {"n": 13, "year": 2022, "titleVi": "Ảnh hưởng của bổ sung hydro đến đặc tính làm việc và phát thải của động cơ diesel", "titleEn": "INFLUENCE OF HYDROGEN ADDITION ON PERFORMANCE AND EMISSION FORMATION OF DIESEL ENGINE", "journal": "Khoa học & Công nghệ,", "vol": "Tập 58 số 1 tháng 02/2022", "pages": "Trang 82-87", "doi": "", "authors": ["Trịnh Xuân Phong", "Hoàng Đình Long", "Phạm Ngọc Anh", "Nguyễn Phi Trường"], "keys": ["phong trinh xuan", "dinh hoang long", "anh ngoc pham", "nguyen phi truong"], "note": "", "lang": "vi"}, {"n": 14, "year": 2022, "titleVi": "Nghiên cứu mô hình hoá giải pháp giảm phát thải NOx trên động cơ Diesel thế hệ cũ bằng khí giàu Ni tơ", "titleEn": "MODELLING OF NOx REDUCTION FROM OLD GENERATION DIESEL ENGINE BY NITROGEN ENRICHED AIR", "journal": "Tạp chí khoa học Thủy lợi và môi trường", "vol": "Số 78 tháng 03 năm 2022", "pages": "Trang 3-11", "doi": "", "authors": ["Nguyễn Thanh Bình", "Nguyễn Trung Kiên", "Trịnh Xuân Phong", "Nguyễn Đức Khánh"], "keys": ["binh nguyen thanh", "kien nguyen trung", "phong trinh xuan", "duc khanh nguyen"], "note": "Trường Đại học Thủy Lợi", "lang": "vi"}, {"n": 15, "year": 2022, "titleVi": "Nghiên cứu thực nghiệm ảnh hưởng của việc bổ sung khí HHO tới đặc tính phát thải của ô tô sử dụng động cơ diesel ở chế độ không tải", "titleEn": "AN EXPERIMENTAL INVESTIGATION OF THE IMPACT OF ADDED HHO GAS ON DIESEL AUTOMTIVE EMISSIONS UNDER IDLE CONDITION", "journal": "Tạo chí Cơ khí Việt Nam", "vol": "Số đặc biệt 10.2022", "pages": "Trang 521-528", "doi": "", "authors": ["Trịnh Xuân Phong", "Hoàng Đình Long", "Trần Quốc Đảng", "Trần Tuấn Anh", "Nguyễn Trung Kiên"], "keys": ["phong trinh xuan", "dinh hoang long", "dang quoc tran", "anh tran tuan", "kien nguyen trung"], "note": "", "lang": "vi"}, {"n": 16, "year": 2022, "titleVi": "Nghiên cứu chuyển đổi động cơ sử dụng nhiên liệu diesel sang sử dụng nhiên liệu khí sinh học để sản xuất điện tại các trang trại", "titleEn": "A RESEARCH ON CONVERSION OF DIESEL-FUELED TO BIOGAS-FUELED ENGINE FOR POWER PRODUCTION IN FARM APPLICATION", "journal": "Tạo chí Cơ khí Việt Nam", "vol": "Số đặc biệt 10.2022", "pages": "Trang 557-564", "doi": "", "authors": ["Trịnh Xuân Phong", "Hoàng Đình Long", "Phạm Ngọc Anh", "Nguyễn Đức Khánh", "Phan Văn Thành", "Nguyễn Thanh Bình"], "keys": ["phong trinh xuan", "dinh hoang long", "anh ngoc pham", "duc khanh nguyen", "phan thanh van", "binh nguyen thanh"], "note": "", "lang": "vi"}, {"n": 17, "year": 2022, "titleVi": "Nghiên cứu tăng cường sự làm việc hiệu quả của bộ xúc tác trên xe máy trong giai đoạn khởi động lạnh bằng phương pháp điều khiển đánh lửa muộn", "titleEn": "RESEARCH TO IMPROVE THE EFFECTIVE WORKING OF MOTORCYCLE’S CATALYTIC IN COLD START BY THE METHOD OF CONTROLLING IGNITION TIMING DELAY", "journal": "Tạo chí Cơ khí Việt Nam", "vol": "Số đặc biệt 10.2022", "pages": "Trang 641-648", "doi": "", "authors": ["Trịnh Xuân Phong", "Hoàng Đình Long", "Nguyễn Thành Trung", "Nguyễn Kim Kỳ", "Đặng Huy Cường"], "keys": ["phong trinh xuan", "dinh hoang long", "nguyen thanh trung", "kim ky nguyen", "cuong dang huy"], "note": "", "lang": "vi"}, {"n": 18, "year": 2022, "titleVi": "", "titleEn": "Mechanical and Thermal Load Effect on Piston Crown of a Biogas Engine: A Simulation Approach", "journal": "ASEAN Journal on Science & Technology for Development", "vol": "", "pages": "", "doi": "10.29037/ajstd.870", "authors": ["Nguyen The Truc", "Tran Anh Duc", "Nguyen Cam Van", "Nguyễn Khắc Tùng", "Hoàng Đình Long", "Trịnh Xuân Phong", "Nguyễn Đức Khánh"], "keys": ["nguyen the truc", "anh duc tran", "cam nguyen van", "khac nguyen tung", "dinh hoang long", "phong trinh xuan", "duc khanh nguyen"], "note": "", "lang": "en"}, {"n": 19, "year": 2022, "titleVi": "Nghiên cứu thực nghiệm ảnh hưởng của việc bổ sung khí HHO tới đặc tính phát thải của ô tô sử dụng động cơ xăng ở chế độ không tải", "titleEn": "", "journal": "Tạp chí Khoa học Giao thông vận tải", "vol": "Hội nghị Khoa học và Công nghệ Cơ khí - Động lực lần thứ XVI, Số đặc biệt", "pages": "Trang 436-443", "doi": "", "authors": ["Trịnh Xuân Phong", "Phạm Ngọc Anh", "Nguyễn Thành Trung", "Hoàng Đình Long"], "keys": ["phong trinh xuan", "anh ngoc pham", "nguyen thanh trung", "dinh hoang long"], "note": "", "lang": "vi"}, {"n": 20, "year": 2023, "titleVi": "Ảnh hưởng của EGR tới quá trình cháy và hình thành phát thải của động cơ lưỡng nhiên liệu diesel-hydro", "titleEn": "", "journal": "Tạp chí khoa học và công nghệ", "vol": "Tập 59 - Số 5 (10/2023)", "pages": "Trang 65-70", "doi": "", "authors": ["Trịnh Xuân Phong", "Hoàng Đình Long", "Nguyễn Thành Trung", "Nguyễn Phi Trường"], "keys": ["phong trinh xuan", "dinh hoang long", "nguyen thanh trung", "nguyen phi truong"], "note": "", "lang": "vi"}, {"n": 21, "year": 2023, "titleVi": "Ảnh hưởng của áp suất tăng áp đến hiệu suất và tính năng phát thải của động cơ khí sinh học", "titleEn": "", "journal": "Tạp chí khoa học Thủy lợi và môi trường", "vol": "số 86 (12/2023)", "pages": "Trang 61-65", "doi": "", "authors": ["Nguyễn Trung Kiên", "Trịnh Xuân Phong"], "keys": ["kien nguyen trung", "phong trinh xuan"], "note": "", "lang": "vi"}, {"n": 22, "year": 2024, "titleVi": "Nghiên cứu thực nghiệm tái sinh lọc muội than", "titleEn": "", "journal": "Tạp chí khoa học Thủy lợi và môi trường", "vol": "số 89 (6/2024)", "pages": "", "doi": "", "authors": ["Nguyễn Mạnh Phú", "Khổng Vũ Quảng", "Nguyễn Phú Hùng", "Trịnh Xuân Phong"], "keys": ["manh nguyen phu", "khong quang vu", "hung nguyen phu", "phong trinh xuan"], "note": "", "lang": "vi"}, {"n": 23, "year": 2024, "titleVi": "Nghiên cứu ảnh hưởng của thông số kết cấu và điều kiện làm việc tới quá trình tái sinh lọc muội than", "titleEn": "", "journal": "", "vol": "số 89 (6/2024)", "pages": "", "doi": "", "authors": ["Nguyễn Mạnh Phú", "Khổng Vũ Quảng", "Nguyễn Phú Hùng", "Trịnh Xuân Phong"], "keys": ["manh nguyen phu", "khong quang vu", "hung nguyen phu", "phong trinh xuan"], "note": "", "lang": "vi"}, {"n": 24, "year": 2024, "titleVi": "Nghiên cứu đánh giá đặc tính làm việc và phát thải của động cơ xăng khi chuyển sang sử dụng nhiên liệu ammonia (NH3)", "titleEn": "", "journal": "Tạp chí Giao thông vận tải Tập 64", "vol": "Số 8/2024", "pages": "Trang 133-136", "doi": "", "authors": ["Vũ Xuân Dậu", "Bùi Quốc Huy", "Phạm Văn Giang", "Trịnh Xuân Phong"], "keys": ["dau vu xuan", "bui huy quoc", "giang pham van", "phong trinh xuan"], "note": "", "lang": "vi"}, {"n": 25, "year": 2024, "titleVi": "Nghiên cứu tái sinh chủ động bộ lọc muội than cho máy nông nghiệp 1 xi-lanh", "titleEn": "", "journal": "Tạp chí Cơ khí Việt Nam Số Đặc biệt T11/2024", "vol": "Số 321", "pages": "Trang 86-91", "doi": "", "authors": ["Nguyễn Mạnh Phú", "Trịnh Xuân Phong", "Khổng Vũ Quảng", "Nguyễn Phú Hùng", "Phạm Văn Trọng"], "keys": ["manh nguyen phu", "phong trinh xuan", "khong quang vu", "hung nguyen phu", "pham trong van"], "note": "", "lang": "vi"}, {"n": 26, "year": 2024, "titleVi": "Nghiên cứu thiết kế hệ thống cấp nhiệt để tái sinh lọc muội than", "titleEn": "", "journal": "Tạp chí Cơ khí Việt Nam Số Đặc biệt T11/2024", "vol": "Số 321", "pages": "Trang 92-97", "doi": "", "authors": ["Nguyễn Mạnh Phú", "Trịnh Xuân Phong", "Khổng Vũ Quảng", "Nguyễn Phú Hùng"], "keys": ["manh nguyen phu", "phong trinh xuan", "khong quang vu", "hung nguyen phu"], "note": "", "lang": "vi"}, {"n": 27, "year": 2025, "titleVi": "Nghiên cứu mô phỏng diễn biến quá trình cháy động cơ đánh lửa cưỡng bức khi sử dụng nhiên liệu xăng, LPG, CNG và biogas", "titleEn": "", "journal": "Tạp chí khoa học và công nghệ trường Đại học Công nghiệp Hà Nội", "vol": "Tập 61, số 1 (01/2025)", "pages": "Trang 110-115", "doi": "10.57001/huih5804.2025.017", "authors": ["Vu Minh Dien", "Nguyễn Phi Trường", "Nguyen Huy Chien", "Dang Van Binh", "Duong Minh Phuc", "Trịnh Xuân Phong"], "keys": ["dien minh vu", "nguyen phi truong", "chien huy nguyen", "binh dang van", "duong minh phuc", "phong trinh xuan"], "note": "", "lang": "vi"}, {"n": 28, "year": 2025, "titleVi": "", "titleEn": "Combustion characteristics of a spark ignition engine fueled by high proportion ethanol-gasoline blends A simulation approach", "journal": "International Journal of Science and Research Archive", "vol": "2025, 15(01)", "pages": "127-142", "doi": "10.30574/ijsra.2025.15.1.0934", "authors": ["Trung Thuc Do", "Yong Tang", "Trịnh Xuân Phong", "Nguyễn Đức Khánh"], "keys": ["do thuc trung", "tang yong", "phong trinh xuan", "duc khanh nguyen"], "note": "", "lang": "en"}, {"n": 29, "year": 2025, "titleVi": "", "titleEn": "The effects of HHO-enriched air on the combustion process and emission variation of simulated-biogas fueled spark ignition engine", "journal": "International Journal of Thermofluids", "vol": "", "pages": "", "doi": "10.1016/j.ijft.2025.101146", "authors": ["Nguyễn Phi Trường", "Nguyễn Đức Khánh", "Trịnh Xuân Phong", "Nguyen Tuan Nghia"], "keys": ["nguyen phi truong", "duc khanh nguyen", "phong trinh xuan", "nghia nguyen tuan"], "note": "", "lang": "en"}, {"n": 30, "year": 2025, "titleVi": "Nghiên cứu ảnh hưởng của việc bổ sung nh3 tới đặc tính làm việc và phát thải trên động cơ diesel", "titleEn": "", "journal": "Tạp chí khoa học Đại học Sư phạm Kỹ thuật Vĩnh Long;", "vol": "Số 12 (tháng 4 năm 2025);", "pages": "Trang 143-151;", "doi": "", "authors": ["Lê Nguyễn Quốc Thái", "Trịnh Xuân Phong", "Hồ Hữu Chấn"], "keys": ["le nguyen quoc thai", "phong trinh xuan", "chan ho huu"], "note": "", "lang": "vi"}, {"n": 31, "year": 2025, "titleVi": "Đánh giá thực trạng nguồn nhân lực có kỹ năng trong ngành công nghiệp hỗ trợ ô tô tại Nam Định", "titleEn": "", "journal": "Tạp chí Nguồn nhân lực và an sinh xã hội số 42", "vol": "", "pages": "", "doi": "", "authors": ["Đỗ Thùy Linh", "Nguyễn Thị Phương Dung", "Nguyễn Thị Thu Trang", "Ngô Thị Nhung", "Trịnh Xuân Phong"], "keys": ["do linh thuy", "dung nguyen phuong thi", "nguyen thi thu trang", "ngo nhung thi", "phong trinh xuan"], "note": "", "lang": "vi"}, {"n": 32, "year": 2025, "titleVi": "", "titleEn": "Implementation of oxyhydrogen-enriched air on bio-ethanol fueled passenger car", "journal": "International Journal of Thermofluids", "vol": "", "pages": "", "doi": "10.1016/j.ijft.2025.101249", "authors": ["Trung Thuc Do", "Yong Tang", "Trịnh Xuân Phong", "Nguyễn Đức Khánh"], "keys": ["do thuc trung", "tang yong", "phong trinh xuan", "duc khanh nguyen"], "note": "", "lang": "en"}, {"n": 33, "year": 2025, "titleVi": "Nghiên cứu ảnh hưởng của việc bổ sung NH₃ tới đặc tính làm việc và phát thải trên động cơ xăng;", "titleEn": "", "journal": "Tạp chí khoa học Đại học Sư phạm Kỹ thuật Vĩnh Long", "vol": "Số 13 (tháng 8 năm 2025);", "pages": "Trang 17-23;", "doi": "", "authors": ["Nguyễn Minh Thiện", "Trịnh Xuân Phong", "Hồ Hữu Chấn"], "keys": ["minh nguyen thien", "phong trinh xuan", "chan ho huu"], "note": "", "lang": "vi"}, {"n": 34, "year": 2025, "titleVi": "", "titleEn": "Simulation Study on the Effects of Hydrogen-Rich Gas Addition on the Performance and Emissions of Diesel Engines for Nearshore Fishing Vessels", "journal": "International Journal of Science and Research Archive", "vol": "2025, 17(01)", "pages": "389-400", "doi": "10.30574/ijsra.2025.17.1.2782", "authors": ["Trịnh Xuân Phong", "Nguyễn Trung Kiên", "Ngo Manh Ha"], "keys": ["phong trinh xuan", "kien nguyen trung", "ha manh ngo"], "note": "School of Mechanical Engineering, Nam Dinh University of Technology Education, Ninh Binh 430000, Vietnam", "lang": "en"}, {"n": 35, "year": 2026, "titleVi": "Phân tích kết hợp mô phỏng cháy 1D và phần tử hữu hạn cơ - nhiệt của piston trong động cơ sử dụng khí sinh học", "titleEn": "Coupled 1D combustion and thermo-mechanical finite element analysis of a piston in a biogas-fueled engine", "journal": "Tạp chí Khoa học và Công nghệ Trường Đại học Công nghiệp Hà Nội", "vol": "", "pages": "", "doi": "10.57001/huih5804.2026.059", "authors": ["Nguyễn Đức Khánh", "Nghiêm Xuân Giang", "Trịnh Xuân Phong", "Nguyễn Thanh Bình", "Bùi Văn Chinh"], "keys": ["duc khanh nguyen", "giang nghiem xuan", "phong trinh xuan", "binh nguyen thanh", "bui chinh van"], "note": "", "lang": "vi"}, {"n": 36, "year": null, "titleVi": "", "titleEn": "Performance and emission characteristics of a biogas engine retrofitted turbocharger", "journal": "Sustainable Energy Technologies and Assessments", "vol": "", "pages": "", "doi": "10.1016/j.seta.2026.105173", "authors": ["Trịnh Xuân Phong", "Nguyễn Đức Khánh", "Nguyen Cong Doan", "Vinh Nguyen Duy"], "keys": ["phong trinh xuan", "duc khanh nguyen", "cong doan nguyen", "duy nguyen vinh"], "note": "Nam Dinh University of Technology Education; Hanoi University of Science and Technology; University of Transport Technology; Phenikaa University", "lang": "en"}, {"n": 37, "year": 2026, "titleVi": "", "titleEn": "A simulation study on the effect of boost pressure on combustion charateristics of biogas engine", "journal": "Tạp chí Khoa học và Công nghệ Trường Đại học Công nghiệp Hà Nội", "vol": "", "pages": "", "doi": "10.57001/huih5804.2026.131", "authors": ["Nguyễn Thanh Bình", "Trịnh Xuân Phong", "Nguyễn Phi Trường"], "keys": ["binh nguyen thanh", "phong trinh xuan", "nguyen phi truong"], "note": "", "lang": "en"}, {"n": 38, "year": 2026, "titleVi": "Nghiên cứu mô hình hóa và mô phỏng hệ thống làm mát pin cao áp trên ô tô điện", "titleEn": "", "journal": "Tạp chí Khoa học Trường Đại học Công nghệ và Kỹ thuật Vĩnh Long", "vol": "", "pages": "", "doi": "", "authors": ["Nguyễn Thanh Hậu", "Hồ Hữu Chấn", "Trịnh Xuân Phong"], "keys": ["hau nguyen thanh", "chan ho huu", "phong trinh xuan"], "note": "Đã chấp nhận đăng (08/10/2026), chờ xuất bản số tiếp theo", "lang": "vi"}], "meKey": "phong trinh xuan"};
+const W = 1000, H = 640, PAD = 60;
+const ME = NET.meKey;
+const nodeById = Object.fromEntries(NET.nodes.map(n => [n.id, n]));
+const state = { author: null, q: "" };
+
+function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function hl(text, q) {
+  const safe = esc(text);
+  if (!q) return safe;
+  const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+  return safe.replace(re, m => `<mark>${m}</mark>`);
+}
+
+function project(n) {
+  const xs = NET.nodes.map(d => d.x), ys = NET.nodes.map(d => d.y);
+  const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+  const sx = (W - 2 * PAD) / (maxX - minX || 1), sy = (H - 2 * PAD) / (maxY - minY || 1);
+  const s = Math.min(sx, sy);
+  const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+  return { x: W / 2 + (n.x - cx) * s, y: H / 2 + (n.y - cy) * s };
+}
+const P = Object.fromEntries(NET.nodes.map(n => [n.id, project(n)]));
+const maxCount = Math.max(...NET.nodes.map(n => n.count));
+const r = n => n.me ? 22 : 5 + 14 * Math.sqrt(n.count / maxCount);
+
+const NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("net");
+const gEdges = document.createElementNS(NS, "g");
+const gNodes = document.createElementNS(NS, "g");
+svg.appendChild(gEdges); svg.appendChild(gNodes);
+
+const edgeEls = NET.edges.map(e => {
+  const a = P[e.a], b = P[e.b];
+  const line = document.createElementNS(NS, "line");
+  line.setAttribute("x1", a.x); line.setAttribute("y1", a.y);
+  line.setAttribute("x2", b.x); line.setAttribute("y2", b.y);
+  line.setAttribute("class", "edge");
+  line.setAttribute("stroke-width", 0.8 + e.w * 0.9);
+  line.dataset.a = e.a; line.dataset.b = e.b;
+  gEdges.appendChild(line);
+  return { el: line, e };
+});
+
+const nodeEls = {};
+NET.nodes.forEach(n => {
+  const g = document.createElementNS(NS, "g");
+  g.setAttribute("class", "node");
+  g.setAttribute("tabindex", "0");
+  g.setAttribute("role", "button");
+  g.setAttribute("aria-label", `${n.name}: ${n.count} công trình`);
+  const c = document.createElementNS(NS, "circle");
+  c.setAttribute("cx", P[n.id].x); c.setAttribute("cy", P[n.id].y); c.setAttribute("r", r(n));
+  c.setAttribute("fill", n.me ? "var(--accent)" : "var(--other)");
+  c.setAttribute("stroke", "var(--card)"); c.setAttribute("stroke-width", 1.5);
+  g.appendChild(c);
+  if (n.me || n.count >= 2) {
+    const t = document.createElementNS(NS, "text");
+    t.setAttribute("x", P[n.id].x + r(n) + 4); t.setAttribute("y", P[n.id].y + 4);
+    t.textContent = n.name;
+    g.appendChild(t);
+  }
+  const title = document.createElementNS(NS, "title");
+  title.textContent = `${n.name} — ${n.count} công trình`;
+  g.appendChild(title);
+  g.addEventListener("mouseenter", () => tip(n));
+  g.addEventListener("mouseleave", () => tip(null));
+  g.addEventListener("click", () => selectAuthor(n.id));
+  g.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); selectAuthor(n.id); } });
+  gNodes.appendChild(g);
+  nodeEls[n.id] = g;
+});
+
+function tip(n) {
+  const el = document.getElementById("tip");
+  el.textContent = n ? `${n.name}: ${n.count} công trình chung hoặc cá nhân` : "Di chuột để xem tên. Bấm vào một nút để lọc công trình.";
+}
+
+function selectAuthor(id) {
+  state.author = state.author === id ? null : id;
+  renderNet(); renderList();
+}
+
+function renderNet() {
+  const sel = state.author;
+  const neighbors = new Set();
+  if (sel) {
+    neighbors.add(sel);
+    NET.edges.forEach(e => { if (e.a === sel) neighbors.add(e.b); if (e.b === sel) neighbors.add(e.a); });
+  }
+  edgeEls.forEach(({el, e}) => {
+    const on = sel && (e.a === sel || e.b === sel);
+    el.setAttribute("stroke", on ? "var(--accent)" : "var(--line)");
+    el.setAttribute("opacity", sel ? (on ? 1 : 0.12) : 0.8);
+  });
+  NET.nodes.forEach(n => {
+    const g = nodeEls[n.id];
+    g.classList.toggle("dim", !!sel && !neighbors.has(n.id));
+  });
+  const label = document.getElementById("sel");
+  label.textContent = sel ? `Đang lọc: ${nodeById[sel].name}` : "";
+}
+
+function matches(w) {
+  if (state.author && !w.keys.includes(state.author)) return false;
+  if (!state.q) return true;
+  const hay = [w.titleVi, w.titleEn, w.journal, w.authors.join(" "), w.doi, w.note, w.vol].join(" ").toLowerCase();
+  return state.q.toLowerCase().split(/\s+/).filter(Boolean).every(t => hay.includes(t));
+}
+
+function authorsHTML(w) {
+  return w.authors.map(a => {
+    const k = w.keys[w.authors.indexOf(a)];
+    const me = k === ME;
+    return me ? `<span class="me">${esc(a)}</span>` : esc(a);
+  }).join(", ");
+}
+
+function renderList() {
+  const list = NET.works.filter(matches).sort((a,b) => (b.year||0)-(a.year||0) || a.n-b.n);
+  document.getElementById("count").textContent = `${list.length} / ${NET.works.length} công trình`;
+  const q = state.q.trim();
+  document.getElementById("list").innerHTML = list.length ? list.map(w => {
+    const title = w.titleVi || w.titleEn;
+    const en = w.titleVi && w.titleEn ? `<p class="en">${hl(w.titleEn, q)}</p>` : "";
+    const journal = [w.journal && `<em>${esc(w.journal)}</em>`, w.vol && esc(w.vol), w.pages && esc(w.pages)].filter(Boolean).join(", ");
+    const doi = w.doi ? `<div class="links"><a href="https://doi.org/${esc(w.doi)}" target="_blank" rel="noopener">DOI: ${esc(w.doi)}</a></div>` : "";
+    return `<li class="item">
+      <div class="meta"><span class="year">${esc(w.year || "—")}</span><span>#${esc(w.n)}</span></div>
+      <h3>${hl(title, q)}</h3>${en}
+      <p class="authors">${authorsHTML(w)}</p>
+      ${journal ? `<p class="journal">${journal}</p>` : ""}
+      ${doi}
+    </li>`;
+  }).join("") : `<li class="empty">Không có công trình nào khớp.</li>`;
+}
+
+function renderStats() {
+  const years = NET.works.map(w => w.year).filter(Boolean);
+  const items = [
+    [NET.works.length, "công trình"],
+    [`${Math.min(...years)}–${Math.max(...years)}`, "giai đoạn"],
+    [NET.nodes.length - 1, "đồng tác giả"],
+    [NET.works.filter(w => w.doi).length, "có DOI"],
+  ];
+  document.getElementById("stats").innerHTML = items.map(([n,l]) => `<div class="stat"><div class="num">${esc(n)}</div><div class="lbl">${esc(l)}</div></div>`).join("");
+}
+
+document.getElementById("clear").addEventListener("click", () => { state.author = null; renderNet(); renderList(); });
+document.getElementById("q").addEventListener("input", e => { state.q = e.target.value; renderList(); });
+renderStats(); renderNet(); renderList();
+</script>
+</body>
+</html>
